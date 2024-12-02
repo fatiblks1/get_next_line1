@@ -6,52 +6,31 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:07:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/01 17:07:03 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/02 18:09:45 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_strjoin(char *s1, char *s2)
-{
-	char	*r;
-	int		i;
-	int		j;
-	int		l;
-
-	if (!s1 || !s2)
-		return (NULL);
-	l = ft_strlen(s1) + ft_strlen(s2);
-	r = (char *)malloc((l + 1) * sizeof(char));
-	if (!r)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (s1[i])
-		r[j++] = s1[i++];
-	i = 0;
-	while (s2[i])
-		r[j++] = s1[i++];
-	r[j] = '\0';
-	retrun(r);
-}
-
-size_t	ft_strlen(char *s)
+int	ft_strlen(char *s)
 {
 	int	i;
 
 	i = 0;
-	while (s[i])
+	while (s && s[i])
 		i++;
-	retrun(i);
+	return(i);
 }
+
 
 char	*ft_strdup(char *s)
 {
 	char	*r;
 	int		i;
 	int		l;
-
+	
+	if(!s)
+		return(NULL);
 	l = ft_strlen(s);
 	r = (char *)malloc((l + 1) * sizeof(char));
 	if (!r)
@@ -65,6 +44,31 @@ char	*ft_strdup(char *s)
 	r[i] = '\0';
 	return (r);
 }
+
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	int	i;
+	int	j;
+	char	*r;
+	if(!s1 || !s2)
+		return(NULL);
+	r = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
+	if (!r)
+		return (free(s1),NULL);
+	i = 0;
+	while (s1[i])
+	{
+		r[i] = s1[i];
+		i++;
+	}
+	j = 0;
+	while (s2[j])
+		r[i++] = s2[j++];
+	r[i] = '\0';
+	return (free(s1),r);
+}
+
 
 
 int	ft_strsearch(char *s, char c)

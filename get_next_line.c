@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:43:20 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/01 17:58:34 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/02 17:55:22 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 char * ft_read(int fd,char *r)
 {
-	int i;
+
 	int c;
 	char *buff;
 	
-	buff = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	buff = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	
 	if(!buff)
-		return(NULL);
+		return(free(r),r=NULL,NULL);
 	c = 1;
 	
-	while(!ft_strsearch(r,'\n') && r[0] != '\n')
+	while(ft_strsearch(r,'\n') == 0 && r[0] != '\n')
 	{
 		c = read(fd,buff,BUFFER_SIZE);
 		if(c == -1)
@@ -48,17 +48,18 @@ char *ft_line(char *r)
 
 	i = 0;
 
-	while(r[i] && r[i] != '\n')
+	while(r[i] != '\n'&& r[i])
 		i++;
-	if(r[i] = '\n')
+	if(r[i] == '\n')
 		i++;
-	s = (char *)malloc((i + 1) * sizeof(char));
+	s = malloc(sizeof(char) * i + 1);
 	if(!s)
 		return(NULL);
 	j = 0;
 	while(j < i)
 	{
-		s[j++] = r[j++];
+		s[j] = r[j];
+		j++;
 	}
 	s[i] = '\0'; 
 	return(s);
@@ -70,30 +71,52 @@ char *ft_rest(char *r)
 	int j;
 	char *s;
 	
-	while(r[i] && r[i] != '\n')
+	i = 0;
+	while(r[i] != '\n'&& r[i])
 		i++;
-	if(r[i] = '\n')
+	if(r[i] == '\n')
 		i++;
 	
-	s = (char *)malloc((ft_strlen(r + i)) * sizeof(char));
+	s = malloc(sizeof(char) * ft_strlen(r + i) + 1);
 	
 	if(!s)
 		return(free(r),r = NULL,NULL);
 	j = 0;
-	while(r[i]!='\0')
-		s[j++] = r[i++];
-	
+	while (r[i] != '\0')
+	{
+		s[j] = r[i];
+		j++;
+		i++;
+	}
 	s[j] = '\0';
 	return(free(r),r = NULL,s);
 }
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-	char *line;
-	char *r;
+	static char	*result;
+	char		*line;
+
+	if (fd < 0 || fd > OPEN_MAX || BUFFER_SIZE <= 0)
+		return (NULL);
 	
-	r = ft_read(fd,r);
+	if(!result)
+	{
+		result = ft_strdup("");
+		if(!result)
+			return(NULL);
+	}
 	
-	line = ft_line(r);
-	
+	result = ft_read(fd, result);
+	if (!result)
+		return (NULL);
+	if (result[0] == '\0')
+		return (free(result), result = NULL, NULL);
+	line = ft_line(result);
+	if (!line)
+		return (free(result), result = NULL, NULL);
+	result = ft_rest(result);
+	if (!result)
+		return (free(line), result = NULL, NULL);
+	return (line);
 }
