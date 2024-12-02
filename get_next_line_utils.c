@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:07:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/02 18:09:45 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/02 19:53:09 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,17 @@ int	ft_strlen(char *s)
 	i = 0;
 	while (s && s[i])
 		i++;
-	return(i);
+	return (i);
 }
-
 
 char	*ft_strdup(char *s)
 {
 	char	*r;
 	int		i;
 	int		l;
-	
-	if(!s)
-		return(NULL);
+
+	if (!s)
+		return (NULL);
 	l = ft_strlen(s);
 	r = (char *)malloc((l + 1) * sizeof(char));
 	if (!r)
@@ -45,17 +44,17 @@ char	*ft_strdup(char *s)
 	return (r);
 }
 
-
 char	*ft_strjoin(char *s1, char *s2)
 {
-	int	i;
-	int	j;
+	int		i;
+	int		j;
 	char	*r;
-	if(!s1 || !s2)
-		return(NULL);
+
+	if (!s1 || !s2)
+		return (NULL);
 	r = malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
 	if (!r)
-		return (free(s1),NULL);
+		return (free(s1), NULL);
 	i = 0;
 	while (s1[i])
 	{
@@ -66,10 +65,8 @@ char	*ft_strjoin(char *s1, char *s2)
 	while (s2[j])
 		r[i++] = s2[j++];
 	r[i] = '\0';
-	return (free(s1),r);
+	return (free(s1), r);
 }
-
-
 
 int	ft_strsearch(char *s, char c)
 {

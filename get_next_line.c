@@ -6,81 +6,74 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:43:20 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/02 17:55:22 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/02 20:18:00 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include"get_next_line.h"
+#include "get_next_line.h"
 
-char * ft_read(int fd,char *r)
+char	*ft_read(int fd, char *r)
 {
+	int		c;
+	char	*buff;
 
-	int c;
-	char *buff;
-	
 	buff = malloc(sizeof(char) * BUFFER_SIZE + 1);
-	
-	if(!buff)
-		return(free(r),r=NULL,NULL);
+	if (!buff)
+		return (free(r), r = NULL, NULL);
 	c = 1;
-	
-	while(ft_strsearch(r,'\n') == 0 && r[0] != '\n')
+	while (ft_strsearch(r, '\n') == 0 && r[0] != '\n')
 	{
-		c = read(fd,buff,BUFFER_SIZE);
-		if(c == -1)
-			return(free(buff),free(r),NULL);
-		if(c == 0)
-			break;
+		c = read(fd, buff, BUFFER_SIZE);
+		if (c == -1)
+			return (free(buff), free(r), NULL);
+		if (c == 0)
+			break ;
 		buff[c] = '\0';
-		r = ft_strjoin(r,buff);
-		if(!r)
-			break;
+		r = ft_strjoin(r, buff);
+		if (!r)
+			break ;
 	}
-	return(free(buff),r);
-	
+	return (free(buff), r);
 }
 
-char *ft_line(char *r)
+char	*ft_line(char *r)
 {
-	char *s;
-	int i;
-	int j;
+	char	*s;
+	int		i;
+	int		j;
 
 	i = 0;
-
-	while(r[i] != '\n'&& r[i])
+	while (r[i] != '\n' && r[i])
 		i++;
-	if(r[i] == '\n')
+	if (r[i] == '\n')
 		i++;
 	s = malloc(sizeof(char) * i + 1);
-	if(!s)
-		return(NULL);
+	if (!s)
+		return (NULL);
 	j = 0;
-	while(j < i)
+	while (j < i)
 	{
 		s[j] = r[j];
 		j++;
 	}
-	s[i] = '\0'; 
-	return(s);
-} 
+	s[i] = '\0';
+	return (s);
+}
 
-char *ft_rest(char *r)
+char	*ft_rest(char *r)
 {
-	int i;
-	int j;
-	char *s;
-	
+	int		i;
+	int		j;
+	char	*s;
+
 	i = 0;
-	while(r[i] != '\n'&& r[i])
+	while (r[i] != '\n' && r[i])
 		i++;
-	if(r[i] == '\n')
+	if (r[i] == '\n')
 		i++;
-	
 	s = malloc(sizeof(char) * ft_strlen(r + i) + 1);
-	
-	if(!s)
-		return(free(r),r = NULL,NULL);
+	if (!s)
+		return (free(r), r = NULL, NULL);
 	j = 0;
 	while (r[i] != '\0')
 	{
@@ -89,34 +82,32 @@ char *ft_rest(char *r)
 		i++;
 	}
 	s[j] = '\0';
-	return(free(r),r = NULL,s);
+	return (free(r), r = NULL, s);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*result;
-	char		*line;
+	static char	*r;
+	char		*l;
 
 	if (fd < 0 || fd > OPEN_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
-	
-	if(!result)
+	if (!r)
 	{
-		result = ft_strdup("");
-		if(!result)
-			return(NULL);
+		r = ft_strdup("");
+		if (!r)
+			return (NULL);
 	}
-	
-	result = ft_read(fd, result);
-	if (!result)
-		return (NULL);
-	if (result[0] == '\0')
-		return (free(result), result = NULL, NULL);
-	line = ft_line(result);
-	if (!line)
-		return (free(result), result = NULL, NULL);
-	result = ft_rest(result);
-	if (!result)
-		return (free(line), result = NULL, NULL);
-	return (line);
+	r = ft_read(fd, r);
+	if (!r)
+		return (free(r), r = NULL, NULL);
+	if (r[0] == '\0')
+		return (free(r), r = NULL, NULL);
+	l = ft_line(r);
+	if (!l)
+		return (free(r), r = NULL, NULL);
+	r = ft_rest(r);
+	if (!r)
+		return (free(l), NULL);
+	return (l);
 }
