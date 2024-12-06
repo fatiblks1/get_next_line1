@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:43:20 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/02 20:18:00 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/06 13:53:34 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ char	*ft_read(int fd, char *r)
 	{
 		c = read(fd, buff, BUFFER_SIZE);
 		if (c == -1)
-			return (free(buff), free(r), NULL);
+			return (free(buff),buff = NULL, free(r),r = NULL, NULL);
 		if (c == 0)
 			break ;
 		buff[c] = '\0';
@@ -33,7 +33,7 @@ char	*ft_read(int fd, char *r)
 		if (!r)
 			break ;
 	}
-	return (free(buff), r);
+	return (free(buff), buff = NULL,r);
 }
 
 char	*ft_line(char *r)
@@ -108,6 +108,6 @@ char	*get_next_line(int fd)
 		return (free(r), r = NULL, NULL);
 	r = ft_rest(r);
 	if (!r)
-		return (free(l), NULL);
+		return (free(l),l = NULL, NULL);
 	return (l);
 }
