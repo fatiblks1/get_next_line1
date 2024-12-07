@@ -6,82 +6,80 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 13:37:43 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/06 14:06:48 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/07 15:54:00 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line_bonus.h"
 
-#include"• get_next_line_bonus.h"
-
-int		ft_strlen(char *s)
+int	ft_strlen(char *s)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
-	while(s[i])
+	while (s[i])
 		i++;
-	return(i);
+	return (i);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
 {
-	int i;
-	int j;
-	char *r;
-	
+	int		i;
+	int		j;
+	char	*r;
+
 	r = (char *)malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
-	if(!r)
-		return(free(s1),NULL);
+	if (!r)
+		return (free(s1), NULL);
 	i = 0;
-	while(s1[i])
+	while (s1[i])
 	{
 		r[i] = s1[i];
 		i++;
 	}
 	j = 0;
-	while(s2[j])
+	while (s2[j])
 	{
 		r[i] = s2[j];
 		i++;
 		j++;
 	}
 	r[i] = '\0';
-	return(free(s1),r);
+	return (free(s1), r);
 }
 
-char *ft_strdup(char *s)
+char	*ft_strdup(char *s)
 {
-	char *r;
-	int i;
+	char	*r;
+	int		i;
 
-
-	if(!s)
-		return(NULL);
+	if (!s)
+		return (NULL);
 	r = (char *)malloc((ft_strlen(s) + 1) * sizeof(char));
-	if(!r)
-		return(NULL);
+	if (!r)
+		return (NULL);
 	i = 0;
-	while(s[i])
+	while (s[i])
 	{
 		r[i] = s[i];
 		i++;
 	}
 	r[i] = '\0';
-	return(r);
+	return (r);
 }
 
-int		ft_strsearch(char *s, char c)
+int	ft_strsearch(char *s, char c)
 {
-	int i;
+	int	i;
 
-	if(!s)
-		return(-1);
+	if (!s)
+		return (-1);
 	i = 0;
-	while(s[i])
+	while (s[i])
 	{
-		if(s[i] == c)
-			return(1);
+		if (s[i] == c)
+			return (1);
 		i++;
 	}
-	return(0);
+	return (0);
 }
