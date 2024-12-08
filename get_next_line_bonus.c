@@ -6,13 +6,13 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/06 13:37:45 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/07 15:54:12 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/08 18:10:59 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*ft_read(int fd, char *r)
+static char	*ft_read(int fd, char *r)
 {
 	char	*buff;
 	int		c;
@@ -36,7 +36,7 @@ char	*ft_read(int fd, char *r)
 	return (free(buff), buff = NULL, r);
 }
 
-char	*ft_line(char *r)
+static char	*ft_line(char *r)
 {
 	char	*l;
 	int		i;
@@ -60,7 +60,7 @@ char	*ft_line(char *r)
 	return (l);
 }
 
-char	*ft_rest(char *r)
+static char	*ft_rest(char *r)
 {
 	int		i;
 	int		j;

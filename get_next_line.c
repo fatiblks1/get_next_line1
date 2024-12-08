@@ -6,18 +6,18 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:43:20 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/07 15:47:07 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/08 18:03:18 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_read(int fd, char *r)
+static char	*ft_read(int fd, char *r)
 {
 	int		c;
 	char	*buff;
 
-	buff = malloc(sizeof(char) * BUFFER_SIZE + 1);
+	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buff)
 		return (free(r), r = NULL, NULL);
 	c = 1;
@@ -36,7 +36,7 @@ char	*ft_read(int fd, char *r)
 	return (free(buff), buff = NULL, r);
 }
 
-char	*ft_line(char *r)
+static char	*ft_line(char *r)
 {
 	char	*s;
 	int		i;
@@ -60,7 +60,7 @@ char	*ft_line(char *r)
 	return (s);
 }
 
-char	*ft_rest(char *r)
+static char	*ft_rest(char *r)
 {
 	int		i;
 	int		j;

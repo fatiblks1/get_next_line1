@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:09:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/02 19:52:59 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/08 14:27:24 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int		ft_strsearch(char *s, char c);
 char	*ft_strdup(char *s);
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 10000000
+#  define BUFFER_SIZE 2147483649
 # endif
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:07:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/02 19:53:09 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/08 18:05:14 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	while (s2[j])
 		r[i++] = s2[j++];
 	r[i] = '\0';
-	return (free(s1), r);
+	return (free(s1), s1 = NULL, r);
 }
 
 int	ft_strsearch(char *s, char c)
