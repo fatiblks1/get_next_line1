@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/01 16:43:20 by fbelkass          #+#    #+#             */
-/*   Updated: 2024/12/08 18:03:18 by fbelkass         ###   ########.fr       */
+/*   Updated: 2024/12/10 20:40:02 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ char	*get_next_line(int fd)
 	}
 	r = ft_read(fd, r);
 	if (!r)
-		return (free(r), r = NULL, NULL);
+		return (NULL);
 	if (r[0] == '\0')
 		return (free(r), r = NULL, NULL);
 	l = ft_line(r);
